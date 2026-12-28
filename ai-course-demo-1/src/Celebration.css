@@ -1,0 +1,137 @@
+.celebration {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: #f9fafb;
+  background:
+    radial-gradient(circle at 50% 110%, rgb(255 209 102 / 0.28), transparent 50%),
+    linear-gradient(#050c18, #0a202a);
+  animation: celebration-in 0.4s ease-out;
+}
+
+.celebration::backdrop {
+  background: transparent;
+}
+
+.celebration-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* String of holiday lights */
+.lights {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  justify-content: space-around;
+  padding-bottom: 28px;
+  overflow: hidden;
+  border-top: 3px solid #1f4d43;
+}
+
+.lights span {
+  flex: none;
+  width: 12px;
+  height: 20px;
+  margin-top: 5px;
+  border-radius: 40% 40% 50% 50%;
+  background: var(--color);
+  box-shadow: 0 0 18px 4px var(--color);
+  animation: twinkle 1.6s ease-in-out calc(var(--i) * -0.37s) infinite alternate;
+}
+
+.celebration-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  height: 100%;
+  padding: 3rem 1.5rem 1.5rem;
+  text-align: center;
+  text-shadow: 0 2px 24px rgb(5 12 24 / 0.9);
+}
+
+.celebration-content p {
+  margin: 0;
+}
+
+.celebration-kicker {
+  font-size: clamp(1.05rem, 3vw, 1.4rem);
+  font-weight: 600;
+}
+
+.celebration h2 {
+  font-size: clamp(2.6rem, 9vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  animation: pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.celebration-year {
+  display: block;
+  margin-top: 0.1em;
+  color: #ffd166;
+  font-size: 1.5em;
+}
+
+.celebration-wish {
+  color: #d5dee8;
+  font-size: 1.15rem;
+}
+
+.celebration-close {
+  margin-top: 0.75rem;
+  padding: 0.75rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: #ffd166;
+  color: #1c1503;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.celebration-close:hover {
+  background: #ffe09a;
+}
+
+.celebration-close:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+@keyframes celebration-in {
+  from { opacity: 0; }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.7); }
+}
+
+@keyframes twinkle {
+  from { opacity: 0.35; }
+}
+
+@media (max-width: 600px) {
+  .lights span:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .celebration,
+  .celebration h2,
+  .lights span {
+    animation: none;
+  }
+}

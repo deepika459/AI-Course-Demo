@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { faqs as demoFaqs, welcomeMessages, getDemoReply } from './demoData'
 import { fetchPublishedFaqs } from './supabaseClient'
+import Celebration from './Celebration'
 import './App.css'
 
 function App() {
@@ -9,6 +10,9 @@ function App() {
   // Start with built-in demo FAQs, then swap in Supabase rows if they load.
   const [faqs, setFaqs] = useState(demoFaqs)
   const [faqSource, setFaqSource] = useState('loading')
+  const [celebrating, setCelebrating] = useState(false)
+  const messagesRef = useRef(null)
+  const chatRef = useRef(null)
 
   useEffect(() => {
     let active = true
@@ -26,6 +30,11 @@ function App() {
     }
   }, [])
 
+  // Keep the newest message in view.
+  useEffect(() => {
+    messagesRef.current.scrollTop = messagesRef.current.scrollHeight
+  }, [messages])
+
   function sendMessage(text) {
     const trimmed = text.trim()
     if (!trimmed) return
@@ -34,14 +43,20 @@ function App() {
     setMessages((current) => [
       ...current,
       { id: `u${now}`, from: 'user', text: trimmed },
-      { id: `a${now}`, from: 'agent', text: getDemoReply(trimmed) },
+      { id: `a${now}`, from: 'agent', text: getDemoReply(trimmed, faqs) },
     ])
-    setDraft('')
+  }
+
+  function askFaq(question) {
+    sendMessage(question)
+    // On small screens the chat is below the FAQs, so bring it into view.
+    chatRef.current.scrollIntoView({ block: 'nearest' })
   }
 
   function handleSubmit(event) {
     event.preventDefault()
     sendMessage(draft)
+    setDraft('')
   }
 
   return (
@@ -50,50 +65,56 @@ function App() {
         <div className="brand">
           <span className="logo" aria-hidden="true">S</span>
           <span className="brand-name">Sahaay</span>
+          <span className="demo-label">Demo data</span>
         </div>
-        <span className="demo-label">Demo data</span>
+        <button
+          type="button"
+          className="name-button"
+          onClick={() => setCelebrating(true)}
+        >
+          Deepika
+        </button>
       </header>
 
-      <main>
-        <section className="hero">
-          <h1>Help, whenever you need it.</h1>
-          <p>
-            Sahaay is a sample customer-support page. Browse common questions
-            or send a message to our demo assistant.
-          </p>
-        </section>
+      <main className="layout">
+        <div className="content">
+          <section className="hero">
+            <h1>Help, whenever you need it.</h1>
+            <p>
+              Sahaay is a sample customer-support page. Pick a common
+              question or ask our demo assistant in the chat.
+            </p>
+          </section>
 
-        <section className="faqs" aria-labelledby="faq-title">
-          <h2 id="faq-title">Frequently asked questions</h2>
-          <p className="source">
-            {faqSource === 'loading' && 'Loading FAQs…'}
-            {faqSource === 'supabase' && 'Loaded from the Supabase database'}
-            {faqSource === 'demo' && 'Showing built-in demo FAQs (database not connected)'}
-          </p>
-          <div className="faq-grid">
-            {faqs.map((faq) => (
-              <article key={faq.id} className="faq-card">
-                <h3>{faq.question}</h3>
-                <p>{faq.answer}</p>
+          <section className="faqs" aria-labelledby="faq-title">
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <p className="source">
+              {faqSource === 'loading' && 'Loading FAQs…'}
+              {faqSource === 'supabase' && 'Loaded from the Supabase database'}
+              {faqSource === 'demo' && 'Showing built-in demo FAQs (database not connected)'}
+            </p>
+            <div className="faq-grid">
+              {faqs.map((faq) => (
                 <button
+                  key={faq.id}
                   type="button"
-                  className="ask-button"
-                  onClick={() => sendMessage(faq.question)}
+                  className="faq-card"
+                  onClick={() => askFaq(faq.question)}
                 >
-                  Ask in chat
+                  {faq.question}
                 </button>
-              </article>
-            ))}
-          </div>
-        </section>
+              ))}
+            </div>
+          </section>
+        </div>
 
-        <section className="chat" aria-labelledby="chat-title">
+        <section className="chat" aria-labelledby="chat-title" ref={chatRef}>
           <div className="chat-header">
             <h2 id="chat-title">Chat with support</h2>
-            <span className="demo-label small">Demo data</span>
+            <span className="demo-label">Demo data</span>
           </div>
 
-          <ul className="messages" aria-live="polite">
+          <ul className="messages" aria-live="polite" ref={messagesRef}>
             {messages.map((message) => (
               <li key={message.id} className={`bubble ${message.from}`}>
                 {message.text}
@@ -127,6 +148,10 @@ function App() {
       <footer className="footer">
         Sahaay is a classroom demo. All names, orders and messages are fictional.
       </footer>
+
+      {celebrating && (
+        <Celebration name="Deepika" onClose={() => setCelebrating(false)} />
+      )}
     </div>
   )
 }

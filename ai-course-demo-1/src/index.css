@@ -1,8 +1,20 @@
 :root {
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  line-height: 1.5;
-  color: #1f2937;
-  background-color: #f5f7fb;
+  --bg: #080d14;
+  --surface: rgb(255 255 255 / 0.04);
+  --surface-hover: rgb(255 255 255 / 0.07);
+  --border: rgb(255 255 255 / 0.1);
+  --text: #f1f5f9;
+  --muted: #a3b1c2;
+  --accent: #5eead4;
+  --accent-strong: #2dd4bf;
+  --on-accent: #042f2a;
+
+  color-scheme: dark;
+  font-family: Inter, 'Segoe UI Variable Display', system-ui, -apple-system,
+    'Segoe UI', Roboto, Arial, sans-serif;
+  line-height: 1.55;
+  color: var(--text);
+  background-color: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -12,6 +24,11 @@
 
 body {
   margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(60rem 32rem at 85% -10%, rgb(45 212 191 / 0.2), transparent 70%),
+    radial-gradient(48rem 30rem at -5% 15%, rgb(56 130 246 / 0.16), transparent 70%);
+  background-repeat: no-repeat;
 }
 
 h1,
@@ -24,4 +41,9 @@ h3 {
 button,
 input {
   font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
